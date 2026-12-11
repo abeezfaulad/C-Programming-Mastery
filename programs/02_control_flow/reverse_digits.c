@@ -2,8 +2,7 @@
 #include <limits.h>
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int value;
     long long remaining;
     long long reversed = 0;

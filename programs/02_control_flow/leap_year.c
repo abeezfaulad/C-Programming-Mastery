@@ -1,8 +1,7 @@
 /* Apply the Gregorian leap-year rule. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int year;
 
     printf("Enter a year: ");

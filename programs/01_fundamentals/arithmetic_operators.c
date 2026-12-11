@@ -1,8 +1,7 @@
 /* Demonstrate integer arithmetic operators with safe nonzero divisor. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int a = 17;
     int b = 5;
 

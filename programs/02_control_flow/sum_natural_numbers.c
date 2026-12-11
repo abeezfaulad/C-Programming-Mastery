@@ -1,8 +1,7 @@
 /* Sum the first n positive integers using a loop. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int n;
     long long sum = 0;
 

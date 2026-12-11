@@ -1,8 +1,7 @@
 /* Calculate simple interest using principal, rate, and time. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     double principal = 1000.0;
     double annual_rate_percent = 5.0;
     double years = 2.0;

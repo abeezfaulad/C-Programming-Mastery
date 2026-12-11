@@ -1,8 +1,7 @@
 /* Find the largest of three integers. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int a, b, c;
 
     printf("Enter three integers: ");

@@ -1,8 +1,7 @@
 /* Print the multiplication table for an integer. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int value;
 
     printf("Enter an integer: ");

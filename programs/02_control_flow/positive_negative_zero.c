@@ -1,8 +1,7 @@
 /* Classify an integer by its sign. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int value;
 
     printf("Enter an integer: ");

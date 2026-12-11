@@ -1,8 +1,7 @@
 /* Check primality using trial division up to sqrt(n), without multiplication overflow. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int n;
     int is_prime = 1;
 

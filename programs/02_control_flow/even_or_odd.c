@@ -1,8 +1,7 @@
 /* Determine whether an integer is even or odd. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int value;
 
     printf("Enter an integer: ");

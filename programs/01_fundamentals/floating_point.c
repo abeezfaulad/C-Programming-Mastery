@@ -1,8 +1,7 @@
 /* Demonstrate floating-point values and formatted output. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     double length = 12.5;
     double width = 4.0;
     double area = length * width;

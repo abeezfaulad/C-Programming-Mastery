@@ -1,8 +1,7 @@
 /* Compute n! for 0 <= n <= 20 using unsigned long long. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     int n;
     unsigned long long factorial = 1;
 

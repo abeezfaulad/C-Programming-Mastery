@@ -1,8 +1,7 @@
 /* Inspect the sizes of common C types on the current implementation. */
 #include <stdio.h>
 
-int main(void)
-{
+int main(void) {
     printf("sizeof(char)      = %zu\n", sizeof(char));
     printf("sizeof(short)     = %zu\n", sizeof(short));
     printf("sizeof(int)       = %zu\n", sizeof(int));
