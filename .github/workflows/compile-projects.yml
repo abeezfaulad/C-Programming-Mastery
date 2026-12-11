@@ -1,0 +1,43 @@
+name: Build modular C projects
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/**"
+      - ".github/workflows/compile-projects.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch repository using SHA-256 Git
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git init --object-format=sha256 repository
+          cd repository
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin main
+          git checkout -B main FETCH_HEAD
+
+      - name: Build every multi-file project
+        working-directory: repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' makefile; do
+            project="$(dirname "$makefile")"
+            echo "::group::Building $project"
+            make -C "$project" clean all
+            echo "::endgroup::"
+            count=$((count + 1))
+          done < <(find projects -mindepth 2 -maxdepth 2 -name Makefile -print0)
+          test "$count" -gt 0
+          echo "Successfully built $count multi-file projects."
