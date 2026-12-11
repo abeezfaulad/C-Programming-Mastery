@@ -34,7 +34,7 @@ The `extended_*` and `generated_*` folders contain additional focused exercise s
 
 ## Application examples
 
-The `applications/` directory contains standalone programs such as:
+The `applications/` directory contains 19 standalone programs, including:
 
 - Student management system
 - Library management system
@@ -48,6 +48,13 @@ The `applications/` directory contains standalone programs such as:
 - Hotel room reservation
 - Quiz and exam engine
 - Gradebook and transcript
+- Event registration manager
+- Movie ticket booking
+- Restaurant ordering and billing
+- Vehicle service record manager
+- Course enrollment manager
+- Parking lot management
+- Tournament scoreboard
 
 These are educational local applications, not production systems for handling real financial, medical, or personal data.
 
