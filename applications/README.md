@@ -26,6 +26,17 @@ Compile from the `applications/` directory, substituting the desired source and 
 | `hotel_room_reservation.c` | hotel room reservation |
 | `quiz_and_exam_engine.c` | quiz and exam engine |
 | `gradebook_and_transcript.c` | gradebook and transcript |
+| `event_registration_manager.c` | event attendee and seat registration |
+| `movie_ticket_booking.c` | cinema seat availability and booking |
+| `restaurant_order_and_billing.c` | menu ordering, quantities, tax, and bill generation |
+| `vehicle_service_record_manager.c` | vehicle maintenance history and service costs |
+| `course_enrollment_manager.c` | student course enrollment records |
+| `parking_lot_management.c` | parking slot allocation and release with saved state |
+| `tournament_scoreboard.c` | team management, match results, and points table |
+
+## New application concepts
+
+The latest additions introduce seat allocation, reservation records, billing calculations, service histories, course registration, parking-state persistence, and tournament standings. They are standalone teaching examples; they do not process real payments, operate a real cinema, or administer official competitions.
 
 ## Notes
 
