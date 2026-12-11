@@ -1,0 +1,4 @@
+/* Swap values through pointers. C17 example. */
+#include <stdio.h>
+#include <stddef.h>
+int main(void){int a=11,b=29,*p=&a,*q=&b,t=*p;*p=*q;*q=t;printf("a=%d b=%d\n",a,b);return 0;}
