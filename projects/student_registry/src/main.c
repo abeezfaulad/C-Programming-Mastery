@@ -4,40 +4,41 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int read_int(const char *prompt)
-{
+static int read_int(const char *prompt) {
     char line[128];
     char *end;
     long value;
     for (;;) {
         printf("%s", prompt);
-        if (fgets(line, sizeof line, stdin) == NULL) exit(EXIT_FAILURE);
+        if (fgets(line, sizeof line, stdin) == NULL)
+            exit(EXIT_FAILURE);
         value = strtol(line, &end, 10);
-        if (end != line && (*end == '\n' || *end == '\0') &&
-            value >= -2147483647L && value <= 2147483647L)
+        if (end != line && (*end == '\n' || *end == '\0') && value >= -2147483647L &&
+            value <= 2147483647L)
             return (int)value;
         puts("Enter a valid whole number.");
     }
 }
 
-static double read_double(const char *prompt)
-{
+static double read_double(const char *prompt) {
     char line[128];
     char *end;
     double value;
     for (;;) {
         printf("%s", prompt);
-        if (fgets(line, sizeof line, stdin) == NULL) exit(EXIT_FAILURE);
+        if (fgets(line, sizeof line, stdin) == NULL)
+            exit(EXIT_FAILURE);
         value = strtod(line, &end);
-        if (end != line && (*end == '\n' || *end == '\0')) return value;
+        if (end != line && (*end == '\n' || *end == '\0'))
+            return value;
         puts("Enter a valid number.");
     }
 }
 
-static void read_name(char *name, size_t size)
-{
+static void read_name(char *name, size_t size) {
     printf("Student name (no | character): ");
-    if (fgets(name, (int)size, stdin) == NULL) exit(EXIT_FAILURE);
+    if (fgets(name, (int)size, stdin) == NULL)
+        exit(EXIT_FAILURE);
     name[strcspn(name, "\n")] = '\0';
     if (name[0] == '\0' || strchr(name, '|') != NULL) {
         puts("Name cannot be empty or contain |.");
@@ -45,8 +46,7 @@ static void read_name(char *name, size_t size)
     }
 }
 
-int main(void)
-{
+int main(void) {
     int choice;
     do {
         puts("\n=== STUDENT REGISTRY ===");
@@ -56,7 +56,8 @@ int main(void)
             Student s;
             s.id = read_int("Student ID: ");
             read_name(s.name, sizeof s.name);
-            if (s.name[0] == '\0') continue;
+            if (s.name[0] == '\0')
+                continue;
             s.age = read_int("Age: ");
             s.gpa = read_double("GPA: ");
             if (s.id <= 0 || s.age < 0 || s.gpa < 0.0 || s.gpa > 10.0) {

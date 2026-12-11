@@ -4,28 +4,28 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int read_int(const char *prompt)
-{
+static int read_int(const char *prompt) {
     char line[128], *end;
     long value;
     for (;;) {
         printf("%s", prompt);
-        if (fgets(line, sizeof line, stdin) == NULL) exit(EXIT_FAILURE);
+        if (fgets(line, sizeof line, stdin) == NULL)
+            exit(EXIT_FAILURE);
         value = strtol(line, &end, 10);
-        if (end != line && (*end == '\n' || *end == '\0') &&
-            value >= -2147483647L && value <= 2147483647L)
+        if (end != line && (*end == '\n' || *end == '\0') && value >= -2147483647L &&
+            value <= 2147483647L)
             return (int)value;
         puts("Enter a valid whole number.");
     }
 }
 
-static double read_price(const char *prompt)
-{
+static double read_price(const char *prompt) {
     char line[128], *end;
     double value;
     for (;;) {
         printf("%s", prompt);
-        if (fgets(line, sizeof line, stdin) == NULL) exit(EXIT_FAILURE);
+        if (fgets(line, sizeof line, stdin) == NULL)
+            exit(EXIT_FAILURE);
         value = strtod(line, &end);
         if (end != line && (*end == '\n' || *end == '\0') && value >= 0.0)
             return value;
@@ -33,8 +33,7 @@ static double read_price(const char *prompt)
     }
 }
 
-int main(void)
-{
+int main(void) {
     int choice;
     do {
         puts("\n=== INVENTORY CONTROL ===");
@@ -45,7 +44,8 @@ int main(void)
             char line[64];
             item.id = read_int("Item ID: ");
             printf("Item name (no | character): ");
-            if (fgets(line, sizeof line, stdin) == NULL) return EXIT_FAILURE;
+            if (fgets(line, sizeof line, stdin) == NULL)
+                return EXIT_FAILURE;
             line[strcspn(line, "\n")] = '\0';
             if (line[0] == '\0' || strchr(line, '|') != NULL) {
                 puts("Invalid item name.");
@@ -66,8 +66,8 @@ int main(void)
         } else if (choice == 3) {
             int id = read_int("Item ID: ");
             int change = read_int("Quantity change (+in / -out): ");
-            puts(inventory_adjust(id, change) ?
-                 "Stock updated." : "Item not found or update failed.");
+            puts(inventory_adjust(id, change) ? "Stock updated."
+                                              : "Item not found or update failed.");
         } else if (choice != 0) {
             puts("Unknown menu option.");
         }
