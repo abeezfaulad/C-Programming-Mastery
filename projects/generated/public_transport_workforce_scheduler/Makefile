@@ -1,0 +1,10 @@
+CC ?= cc
+CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic -O2
+TARGET := public_transport_workforce_scheduler
+SOURCES := main.c record.c storage.c
+.PHONY: all clean
+all: $(TARGET)
+$(TARGET): $(SOURCES) record.h storage.h
+	$(CC) $(CFLAGS) $(SOURCES) -o $@
+clean:
+	rm -f $(TARGET) *.o

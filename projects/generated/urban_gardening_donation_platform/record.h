@@ -1,0 +1,8 @@
+#ifndef URBAN_GARDENING_DONATION_PLATFORM_RECORD_H
+#define URBAN_GARDENING_DONATION_PLATFORM_RECORD_H
+#include <stddef.h>
+typedef struct { unsigned id; char name[64]; double quantity; double unit_value; } Record;
+int record_add(Record records[], size_t *count, size_t capacity, const Record *item);
+void record_print(const Record records[], size_t count);
+double record_total(const Record records[], size_t count);
+#endif
