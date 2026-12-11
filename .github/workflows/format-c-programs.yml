@@ -35,7 +35,7 @@ jobs:
       - name: Format every C source file
         working-directory: repository
         run: |
-          find programs -type f -name '*.c' -print0 | xargs -0 -r clang-format -i
+          find programs applications projects -type f -name '*.c' -print0 | xargs -0 -r clang-format -i
 
       - name: Commit and push formatted sources
         working-directory: repository
@@ -46,9 +46,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet; then
-            git add programs
-            git commit -m "Format all C practice programs"
+            git add programs applications projects
+            git commit -m "Format all C source files"
             git push origin HEAD:main
           else
-            echo "All C programs already formatted."
+            echo "All C source files already formatted."
           fi
