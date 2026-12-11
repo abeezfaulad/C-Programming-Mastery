@@ -54,9 +54,16 @@ Programs are independent translation units. Compile one source file at a time un
 
 Start with fundamentals and control flow, then functions, arrays and strings, pointers and dynamic memory, structures, files, algorithms, data structures, and systems topics.
 
+## Current contents
+
+- 20 standalone C programs across fundamentals and control flow.
+- A program index, build guide, Makefile syntax-check target, contribution guidelines, and MIT license.
+
+Run `make check` to syntax-check every committed program.
+
 ## Status
 
-This repository is being built in topic-based, reviewable increments. A program is counted as complete only when its source and documentation are committed; a catalog entry alone is not a completed program.
+The 1,500-program target is being built in topic-based, reviewable increments. A program is counted as complete only when its source and documentation are committed; a catalog entry alone is not a completed program.
 
 ## License
 
