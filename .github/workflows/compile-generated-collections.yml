@@ -1,0 +1,55 @@
+name: Compile generated applications and projects
+
+on:
+  push:
+    paths:
+      - "applications/generated/**"
+      - "projects/generated/**"
+      - ".github/workflows/compile-generated-collections.yml"
+  pull_request:
+    paths:
+      - "applications/generated/**"
+      - "projects/generated/**"
+      - ".github/workflows/compile-generated-collections.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone-applications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile every generated standalone application
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' source; do
+            output="$(mktemp)"
+            gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 "$source" -o "$output"
+            rm -f "$output"
+            count=$((count + 1))
+          done < <(find applications/generated -type f -name '*.c' -print0)
+          test "$count" -eq 1750
+          echo "Compiled $count standalone applications."
+
+  modular-projects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build every generated modular project
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' project; do
+            make -C "$project" CC=gcc CFLAGS="-std=c11 -Wall -Wextra -Wpedantic -Werror -O2"
+            make -C "$project" clean
+            count=$((count + 1))
+          done < <(find projects/generated -mindepth 1 -maxdepth 1 -type d -print0)
+          test "$count" -eq 750
+          echo "Built $count modular projects."
