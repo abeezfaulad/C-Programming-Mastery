@@ -1,0 +1,63 @@
+name: Format and normalize C programs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: normalize-c-programs
+  cancel-in-progress: false
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install clang-format
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-format
+
+      - name: Remove numeric prefixes from C filenames
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            dir="$(dirname "$file")"
+            base="$(basename "$file")"
+            if [[ "$base" =~ ^[0-9]+_(.+)$ ]]; then
+              target="$dir/${BASH_REMATCH[1]}"
+              if [[ -e "$target" ]]; then
+                echo "Refusing to overwrite existing file: $target" >&2
+                exit 1
+              fi
+              git mv -- "$file" "$target"
+            fi
+          done < <(find programs -type f -name '*.c' -print0)
+
+      - name: Format every C source file
+        run: |
+          find programs -type f -name '*.c' -print0 | xargs -0 -r clang-format -i
+
+      - name: Commit and push normalized sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet || ! git diff --cached --quiet; then
+            git add -A programs
+            git commit -m "Format C programs and remove numeric filename prefixes"
+            git push origin HEAD:main
+          else
+            echo "C sources already normalized."
+          fi
