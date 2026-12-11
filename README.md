@@ -34,7 +34,7 @@ The `extended_*` and `generated_*` folders contain additional focused exercise s
 
 ## Application examples
 
-The `applications/` directory contains 19 standalone programs, including:
+The `applications/` directory contains 39 standalone programs, including:
 
 - Student management system
 - Library management system
@@ -56,6 +56,27 @@ The `applications/` directory contains 19 standalone programs, including:
 - Parking lot management
 - Tournament scoreboard
 
+- Water usage tracker
+- Gym membership manager
+- Bus pass manager
+- Donation campaign tracker
+- Equipment checkout manager
+- Pet adoption registry
+- Farm produce inventory
+- Rental vehicle log
+- Conference session planner
+- Household utility billing
+- Canteen preorder system
+- Sports facility booking
+- Waste collection scheduler
+- Training attendance register
+- Repair job queue
+- Solar energy monitor
+- Community library kiosk
+- Freelance invoice generator
+- Water tank monitor
+- Classroom resource allocator
+
 These are educational local applications, not production systems for handling real financial, medical, or personal data.
 
 ## Multi-file projects
@@ -67,6 +88,11 @@ Each project has its own `README.md`, `Makefile`, public header, and implementat
 | [Student Registry](projects/student_registry/) | Structures, modular design, input validation, file persistence, record lookup |
 | [Inventory Control](projects/inventory_control/) | Structures, stock updates, validation, rewriting a local data file |
 | [Personal Expense Tracker](projects/expense_tracker/) | Modular design, structured records, persistence, totals and reporting |
+| [Fleet Dispatch Planner](projects/fleet_dispatch/) | Vehicle dispatch records and active quantity summaries |
+| [Community Food Bank](projects/community_food_bank/) | Donation intake and distribution stock records |
+| [Examination Scheduler](projects/exam_scheduler/) | Exam session records and capacity planning starter |
+| [Property Rental Manager](projects/property_rental_manager/) | Rental unit and occupancy-value records |
+| [Sports League Manager](projects/sports_league_manager/) | Team registration and performance totals |
 
 Build an individual project from its directory:
 
