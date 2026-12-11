@@ -1,69 +1,118 @@
 # C Programming Mastery
 
-A structured, compiler-first collection for learning the C programming language from fundamentals through systems programming and algorithmic problem solving.
+A large, topic-organized C learning repository that moves from first programs to algorithms, data structures, file handling, and complete command-line applications.
 
-## Goals
+The repository is designed for **learning by reading, compiling, modifying, and testing source code**. Most exercises are standalone programs; the larger projects are split into multiple source and header files.
 
-- Standalone, readable C programs organized by topic.
-- Portable examples targeting ISO C17 unless a program explicitly documents a POSIX or platform-specific dependency.
-- Clear explanations, build instructions, and expected behavior.
-- Tests and compile checks so examples remain buildable.
+## What is inside
 
-## Repository layout
+| Area | Contents |
+|---|---|
+| `programs/` | Topic-based C exercises, from fundamentals to pointers and memory |
+| `applications/` | Standalone menu-driven application examples |
+| `projects/` | Multi-file applications with headers, implementation modules, persistence, and Makefiles |
+| `.github/workflows/` | Automated formatting and compilation checks |
 
-```text
-programs/
-  01_fundamentals/
-  02_control_flow/
-  03_functions/
-  04_number_theory/
-  05_arrays/
-  06_strings/
-  07_pointers/
-  08_memory/
-  09_structures/
-  10_files/
-  11_bitwise/
-  12_algorithms/
-  13_data_structures/
-  14_systems/
-docs/
-tests/
-projects/
-```
+### Topic groups
 
-## Build one program
+The numbered prefixes have been removed from the topic-group folder names so that the names are easier to scan and remain stable if the curriculum changes.
 
-Use a C17 compiler such as GCC or Clang:
+- `fundamentals/`
+- `control_flow/`
+- `mathematics/`
+- `number_theory/`
+- `loops_and_patterns/`
+- `functions/`
+- `recursion/`
+- `arrays/`
+- `searching_and_sorting/`
+- `strings/`
+- `matrices/`
+- `pointers_and_memory/`
+
+The `extended_*` and `generated_*` folders contain additional focused exercise sets. Some generated files are parameterized variations of a topic rather than wholly different algorithms; file count should not be interpreted as a count of unique algorithms.
+
+## Application examples
+
+The `applications/` directory contains standalone programs such as:
+
+- Student management system
+- Library management system
+- Inventory and stock manager
+- Personal expense tracker
+- Contact book
+- Bank account simulator
+- Payroll management system
+- Task and project manager
+- Clinic appointment scheduler
+- Hotel room reservation
+- Quiz and exam engine
+- Gradebook and transcript
+
+These are educational local applications, not production systems for handling real financial, medical, or personal data.
+
+## Multi-file projects
+
+Each project has its own `README.md`, `Makefile`, public header, and implementation files.
+
+| Project | Main concepts |
+|---|---|
+| [Student Registry](projects/student_registry/) | Structures, modular design, input validation, file persistence, record lookup |
+| [Inventory Control](projects/inventory_control/) | Structures, stock updates, validation, rewriting a local data file |
+| [Personal Expense Tracker](projects/expense_tracker/) | Modular design, structured records, persistence, totals and reporting |
+
+Build an individual project from its directory:
 
 ```sh
-cc -std=c17 -Wall -Wextra -Wpedantic -O2 programs/01_fundamentals/hello_world.c -o hello_world
+cd projects/student_registry
+make
+./student_registry
+```
+
+For the other projects, replace the directory and executable name with `inventory_control` or `expense_tracker`.
+
+Each program stores its sample data in a local `.db` text file in its working directory. These files are created when you run the program; they are not committed to the repository.
+
+## Compile a standalone program
+
+Use GCC or Clang:
+
+```sh
+cc -std=c11 -Wall -Wextra -Wpedantic -O2 \
+  programs/fundamentals/hello_world.c -o hello_world
 ./hello_world
 ```
 
-Programs are independent translation units. Compile one source file at a time unless its directory explicitly documents a multi-file build.
+Compile one standalone source file at a time. Multi-file projects should be built using their supplied Makefiles.
 
-## Portability
+## Requirements
 
-- The default language baseline is ISO C17.
-- POSIX, Linux, Windows, embedded, and compiler-extension examples must be clearly labeled.
-- Examples should check input and allocation failures and avoid undefined behavior.
-- Algorithms should state important preconditions and complexity where relevant.
+- GCC or Clang with C11 support.
+- GNU Make for the multi-file projects.
+- A POSIX-like shell for the documented build commands.
 
-## Learning path
+The standalone application CI currently compiles every source file under `applications/` using GCC with strict warnings. The multi-file project CI builds every project using its Makefile.
 
-Start with fundamentals and control flow, then functions, arrays and strings, pointers and dynamic memory, structures, files, algorithms, data structures, and systems topics.
+## Learning route
 
-## Current contents
+1. Fundamentals, input/output, and control flow.
+2. Operators, mathematics, loops, and functions.
+3. Recursion, arrays, strings, and matrices.
+4. Pointers, dynamic memory, and structures.
+5. Searching, sorting, algorithms, and data structures.
+6. File handling and modular multi-file applications.
+7. Extend the projects with tests, stronger validation, and a database backend.
 
-- 20 standalone C programs across fundamentals and control flow.
-- A program index, build guide, Makefile syntax-check target, contribution guidelines, and MIT license.
+## Quality and contribution notes
 
-Run `make check` to syntax-check every committed program.
+- Prefer readable names, consistent formatting, and small functions.
+- Validate user input and check file-operation failures.
+- Document platform-specific behavior and non-standard dependencies.
+- State algorithm preconditions and complexity where useful.
+- Avoid undefined behavior and unsafe input functions.
+- Keep standalone exercises self-contained; keep larger applications modular.
 
-## Status
-
-The 1,500-program target is being built in topic-based, reviewable increments. A program is counted as complete only when its source and documentation are committed; a catalog entry alone is not a completed program.
+Automated checks are useful safeguards, not a substitute for reviewing program behavior and edge cases. A successful compile does not prove that an application is logically correct.
 
 ## License
 
