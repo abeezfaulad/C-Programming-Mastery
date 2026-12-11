@@ -38,8 +38,6 @@ static void record_match(void)
     puts("Select the home team:"); a = read_index("Team number: ");
     puts("Select the away team:"); b = read_index("Team number: ");
     if (a == b) { puts("A team cannot play itself."); return; }
-    ga = read_index("Home goals (enter team number? no)"); /* replaced below */
-    (void)ga;
     printf("Goals for %s: ", teams[a].name);
     { char line[32], *end; long n;
       if (!fgets(line, sizeof line, stdin)) return;
