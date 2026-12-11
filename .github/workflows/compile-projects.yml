@@ -38,6 +38,6 @@ jobs:
             make -C "$project" clean all
             echo "::endgroup::"
             count=$((count + 1))
-          done < <(find projects -mindepth 2 -maxdepth 2 -name Makefile -print0)
+          done < <(find projects -mindepth 3 -maxdepth 3 -name Makefile -print0)
           test "$count" -gt 0
           echo "Successfully built $count multi-file projects."
