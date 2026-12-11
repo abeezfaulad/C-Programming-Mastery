@@ -34,6 +34,10 @@ Compile from the `applications/` directory, substituting the desired source and 
 | `parking_lot_management.c` | parking slot allocation and release with saved state |
 | `tournament_scoreboard.c` | team management, match results, and points table |
 
+## Additional standalone applications
+
+The repository now includes water usage, gym membership, bus pass, donation campaign, equipment checkout, pet adoption, farm produce, vehicle rental, conference planning, utility billing, canteen preorder, sports facility booking, waste collection, training attendance, repair queue, solar monitoring, library kiosk, invoice generation, water tank monitoring, and classroom resource allocation examples.
+
 ## New application concepts
 
 The latest additions introduce seat allocation, reservation records, billing calculations, service histories, course registration, parking-state persistence, and tournament standings. They are standalone teaching examples; they do not process real payments, operate a real cinema, or administer official competitions.
