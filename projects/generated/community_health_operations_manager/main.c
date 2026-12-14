@@ -28,13 +28,12 @@ static int input(const char *prompt, char *out, size_t size) {
 
     /* Reject overlong lines rather than silently accepting truncated input. */
     ch = getchar();
-    if (ch != EOF) {
-        while (ch != '\n' && ch != EOF)
-            ch = getchar();
-        out[0] = '\0';
-        return -1;
-    }
-    return 1;
+    if (ch == '\n' || ch == EOF)
+        return 1;
+    while (ch != '\n' && ch != EOF)
+        ch = getchar();
+    out[0] = '\0';
+    return -1;
 }
 
 static int parse_choice(const char *text, long *value) {
