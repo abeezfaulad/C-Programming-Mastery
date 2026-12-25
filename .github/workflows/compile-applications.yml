@@ -5,7 +5,9 @@ on:
   push:
     branches: [main]
     paths:
+      - "programs/**/*.c"
       - "applications/**/*.c"
+      - "Makefile"
       - ".github/workflows/compile-applications.yml"
   workflow_dispatch:
 
@@ -26,6 +28,10 @@ jobs:
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch --depth=1 origin main
           git checkout -B main FETCH_HEAD
+
+      - name: Syntax-check every topic exercise
+        working-directory: repository
+        run: make check
 
       - name: Compile each application with strict warnings
         working-directory: repository
