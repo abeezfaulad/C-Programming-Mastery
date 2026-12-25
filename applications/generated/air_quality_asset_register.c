@@ -5,6 +5,7 @@
  * Data is stored in air_quality_asset_register.csv in the current working directory.
  */
 #include <errno.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,8 +23,18 @@ typedef struct {
 
 static void read_line(const char *prompt, char *buffer, size_t size) {
     printf("%s", prompt);
-    if (fgets(buffer, (int)size, stdin) == NULL)
+    if (fgets(buffer, (int)size, stdin) == NULL) {
         buffer[0] = '\0';
+        return;
+    }
+    if (strchr(buffer, '\n') == NULL && !feof(stdin)) {
+        int character;
+        while ((character = getchar()) != '\n' && character != EOF) {
+        }
+        buffer[0] = '\0';
+        puts("Input is too long; please try again.");
+        return;
+    }
     buffer[strcspn(buffer, "\n")] = '\0';
 }
 
@@ -34,7 +45,7 @@ static double read_number(const char *prompt) {
         read_line(prompt, buffer, sizeof buffer);
         errno = 0;
         value = strtod(buffer, &end);
-        if (buffer[0] != '\0' && end != buffer && *end == '\0' && errno != ERANGE && value >= 0.0)
+        if (buffer[0] != '\0' && end != buffer && *end == '\0' && errno != ERANGE && isfinite(value) && value >= 0.0)
             return value;
         puts("Enter a valid non-negative number.");
     }
