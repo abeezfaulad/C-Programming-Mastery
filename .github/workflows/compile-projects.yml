@@ -1,3 +1,4 @@
+# Exact-head qualification trigger after the repository's formatting-only update.
 name: Build modular C projects
 
 on:
