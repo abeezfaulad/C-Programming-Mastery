@@ -1,5 +1,6 @@
 #include "record.h"
 #include "storage.h"
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,8 +9,18 @@
 #define APP_TITLE "Community Health Operations Manager"
 static void input(const char *prompt, char *out, size_t size) {
     printf("%s", prompt);
-    if (!fgets(out, (int)size, stdin))
+    if (!fgets(out, (int)size, stdin)) {
         out[0] = '\0';
+        return;
+    }
+    if (strchr(out, '\n') == NULL && !feof(stdin)) {
+        int character;
+        while ((character = getchar()) != '\n' && character != EOF) {
+        }
+        out[0] = '\0';
+        puts("Input is too long; please try again.");
+        return;
+    }
     out[strcspn(out, "\n")] = '\0';
 }
 int main(void) {
@@ -22,10 +33,15 @@ int main(void) {
             next_id = records[i].id + 1;
     printf("=== %s ===\n", APP_TITLE);
     for (;;) {
+        char *choice_end;
         long choice;
         printf("\n1 Add | 2 List | 3 Summary | 0 Exit\n");
         input("Choice: ", line, sizeof line);
-        choice = strtol(line, NULL, 10);
+        choice = strtol(line, &choice_end, 10);
+        if (choice_end == line || *choice_end != '\0') {
+            puts("Enter a valid menu option.");
+            continue;
+        }
         if (choice == 0)
             break;
         if (choice == 1) {
@@ -43,13 +59,13 @@ int main(void) {
             }
             input("Quantity: ", line, sizeof line);
             item.quantity = strtod(line, &end);
-            if (end == line || *end || item.quantity < 0) {
+            if (end == line || *end || !isfinite(item.quantity) || item.quantity < 0) {
                 puts("Invalid quantity.");
                 continue;
             }
             input("Unit value: ", line, sizeof line);
             item.unit_value = strtod(line, &end);
-            if (end == line || *end || item.unit_value < 0) {
+            if (end == line || *end || !isfinite(item.unit_value) || item.unit_value < 0) {
                 puts("Invalid value.");
                 continue;
             }
