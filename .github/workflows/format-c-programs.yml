@@ -1,54 +1,61 @@
-name: Format and normalize C programs
+name: Format changed C sources
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  pull_request:
+    paths:
+      - "**/*.c"
+      - ".clang-format"
 
 permissions:
   contents: write
 
 concurrency:
-  group: normalize-c-programs
+  group: format-c-pr-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
   format:
     runs-on: ubuntu-latest
     steps:
-      - name: Initialize SHA-256 Git checkout
+      - name: Initialize SHA-256 checkout
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
           set -euo pipefail
           git init --object-format=sha256 repository
           cd repository
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch --depth=1 origin main
-          git checkout -B main FETCH_HEAD
+          git fetch origin "${BASE_REF}" "${HEAD_REF}"
+          git checkout -B "${HEAD_REF}" FETCH_HEAD
 
       - name: Install clang-format
         run: |
           sudo apt-get update
           sudo apt-get install -y clang-format
 
-      - name: Format every C source file
+      - name: Format changed C files
         working-directory: repository
         run: |
-          find programs applications projects -type f -name '*.c' -print0 | xargs -0 -r clang-format -i
+          set -euo pipefail
+          git fetch origin "${{ github.base_ref }}"
+          git diff --name-only -z "origin/${{ github.base_ref }}...HEAD" -- '*.c' |
+            xargs -0 -r clang-format -i
 
-      - name: Commit and push formatted sources
+      - name: Commit formatting changes to the pull request branch
         working-directory: repository
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet; then
-            git add programs applications projects
-            git commit -m "Format all C source files"
-            git push origin HEAD:main
+            git add -- '*.c'
+            git commit -m "style(c): format changed C sources"
+            git push origin "HEAD:${HEAD_REF}"
           else
-            echo "All C source files already formatted."
+            echo "Changed C sources already match clang-format."
           fi
