@@ -18,6 +18,9 @@ jobs:
   community-health-operations-manager:
     runs-on: ubuntu-latest
     steps:
+      # The repository uses SHA-256 Git object IDs; configure Git before checkout.
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Run regression tests
