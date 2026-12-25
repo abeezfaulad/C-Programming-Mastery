@@ -1,94 +1,96 @@
 # C Programming Mastery
 
-A large, topic-organized C learning repository that moves from first programs to algorithms, data structures, file handling, and complete command-line applications.
+A collection of C exercises, standalone programs, and multi-file projects. The repository is intended for people who want to practise C by reading source code, compiling programs, changing them, and experimenting with how they work.
 
-The repository is designed for **learning by reading, compiling, modifying, and testing source code**. Most exercises are standalone programs; larger projects are split into multiple source and header files.
+It covers the basics as well as pointers, memory, algorithms, data structures, file handling, and small command-line applications.
 
-## What is inside
+## Repository contents
 
-| Area | Contents |
+| Directory | What's there |
 |---|---|
-| `programs/` | Topic-based C exercises, from fundamentals to pointers and memory |
-| `applications/` | 39 original standalone examples plus 1,750 generated domain-focused C11 applications |
-| `projects/` | 8 original modular projects plus 750 generated multi-file projects |
-| `.github/workflows/` | Automated formatting and compilation checks |
+| `programs/` | Topic-based C exercises and examples |
+| `applications/` | Standalone applications |
+| `applications/generated/` | Domain-focused standalone C applications |
+| `projects/` | Multi-file C projects |
+| `projects/generated/` | Generated multi-file project examples |
+| `.github/workflows/` | Automated build and formatting checks |
+| `docs/` | Additional project documentation |
 
-The repository now contains **2,500 new application/project entries** in the generated collections: 1,750 standalone applications and 750 modular projects. Including the pre-existing examples, that is 1,789 standalone applications and 758 modular projects.
+Current collection counts:
 
-## Topic groups
+- **3,309** C source files under `programs/`.
+- **1,789** standalone application source files under `applications/`.
+- **758** modular project Makefiles under `projects/`.
 
-- `fundamentals/`
-- `control_flow/`
-- `mathematics/`
-- `number_theory/`
-- `loops_and_patterns/`
-- `functions/`
-- `recursion/`
-- `arrays/`
-- `searching_and_sorting/`
-- `strings/`
-- `matrices/`
-- `pointers_and_memory/`
+These are file/project inventory counts, not counts of unique algorithms or production-ready systems. In particular, the generated application and project collections use a shared record-management approach with domain-specific variations. They are useful for practising C structures, functions, file I/O, modular code, and command-line workflows; they should not be mistaken for hundreds of unrelated software designs.
 
-The `extended_*` and `generated_*` folders contain additional focused exercise sets. File count should not be interpreted as a count of unique algorithms.
+## Topics covered
 
-## Standalone applications
+- Fundamentals, input/output, and control flow
+- Operators, mathematics, and loops
+- Functions and recursion
+- Arrays, strings, and matrices
+- Pointers, structures, and memory management
+- Searching, sorting, and data structures
+- File handling and multi-file applications
 
-The original standalone applications are in `applications/*.c`. The expanded collection is in `applications/generated/`; each generated source is independently compilable and provides record creation, listing, local persistence, and summary reporting with a domain-specific application label.
+The repository also contains extended and generated exercise groups. Browse the folders to find examples at different levels.
 
-Compile one generated application at a time:
+## Requirements
 
-```sh
-cc -std=c11 -Wall -Wextra -Wpedantic -O2 \
+- GCC or Clang
+- C11 support for the generated application examples
+- GNU Make for the modular projects
+- A POSIX-like shell for the commands below
+
+## Compile a standalone program
+
+For example:
+
+```bash
+cc -std=c11 -Wall -Wextra -Wpedantic -O2 \\
   applications/generated/aquaculture_asset_register.c -o app
 ./app
 ```
 
-## Modular projects
+## Build a modular project
 
-The 8 original multi-file projects are directly under `projects/`. The 750 generated modular projects are under `projects/generated/<project-name>/`. Each generated project has a public header, implementation modules, a `main.c`, a Makefile, and a README.
-
-Build an individual generated project:
-
-```sh
+```bash
 cd projects/generated/community_health_operations_manager
 make
 ./community_health_operations_manager
 make clean
 ```
 
-## Important scope and quality note
+## Run the repository checks
 
-The generated collections are **domain-focused educational variants built around a common record-management design**. They are useful for practicing C modules, structures, file I/O, compilation, and small CLI workflows, but they are not 2,500 wholly independent algorithms or production-grade systems. Their simple CSV persistence is intended for local learning, not concurrent or sensitive data. A successful compile is not proof of complete functional correctness.
+The root Makefile provides a syntax check for the standalone exercises under `programs/`:
 
-## Requirements
+```bash
+make check
+```
 
-- GCC or Clang with C11 support.
-- GNU Make for multi-file projects.
-- A POSIX-like shell for the documented build commands.
+The generated collections also have a dedicated GitHub Actions workflow that compiles the generated standalone sources and builds the generated modular projects. A successful compile confirms that the code builds; it does not prove that every feature behaves correctly in every situation. Please test programs with normal, boundary, and invalid inputs before relying on their behavior.
 
-The generated collection has a dedicated GitHub Actions workflow that compiles every generated standalone source and builds each generated modular project.
+## A note about the generated examples
 
-## Learning route
+The generated collections are educational examples built around a common record-management design. Their simple local CSV persistence is intended for learning and experimentation, not for concurrent use or sensitive information. Treat these programs as starting points to inspect and improve, rather than production software.
 
-1. Fundamentals, input/output, and control flow.
-2. Operators, mathematics, loops, and functions.
-3. Recursion, arrays, strings, and matrices.
-4. Pointers, dynamic memory, and structures.
-5. Searching, sorting, algorithms, and data structures.
-6. File handling and modular multi-file applications.
-7. Extend the projects with tests, stronger validation, and a database backend.
+## Contributing
 
-## Quality and contribution notes
+Feedback and contributions are welcome. Please include the file or project you are changing, describe the issue, and test the affected program before submitting a change.
 
-- Prefer readable names, consistent formatting, and small functions.
-- Validate user input and check file-operation failures.
-- Document platform-specific behavior and non-standard dependencies.
+A few things that help keep the repository useful:
+
+- Use clear names and keep functions focused.
+- Check input and file-operation errors.
 - Avoid undefined behavior and unsafe input functions.
-- Keep standalone exercises self-contained; keep larger applications modular.
+- Keep standalone exercises self-contained.
+- Keep larger projects split into sensible modules.
+- Document platform-specific requirements.
 
-Automated checks are useful safeguards, not a substitute for reviewing program behavior and edge cases.
+Some parts of this repository were developed with AI assistance for code generation, debugging, and organization. The project is still being improved, and specific issues or constructive criticism are welcome.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
