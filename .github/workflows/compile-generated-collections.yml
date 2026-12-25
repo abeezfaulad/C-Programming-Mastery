@@ -76,6 +76,6 @@ jobs:
             make -C "$project" CC=gcc CFLAGS="-std=c11 -Wall -Wextra -Wpedantic -Werror -O2"
             make -C "$project" clean
             count=$((count + 1))
-          done < <(find projects/generated -mindepth 1 -maxdepth 1 -type d -print0)
+          done < <(find projects/generated -mindepth 1 -maxdepth 1 -type d ! -name common -print0)
           test "$count" -eq 750
           echo "Built $count modular projects."
