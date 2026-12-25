@@ -58,6 +58,14 @@ jobs:
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch --depth=1 origin main
           git checkout -B main FETCH_HEAD
+      - name: Run shared generated-module runtime tests
+        working-directory: repository
+        run: |
+          set -euo pipefail
+          gcc -std=c11 -Wall -Wextra -Wpedantic -Werror \\
+            projects/generated/common/test_shared_modules.c \\
+            -o /tmp/test_shared_modules
+          /tmp/test_shared_modules
       - name: Build every generated modular project
         working-directory: repository
         shell: bash
