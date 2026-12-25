@@ -45,7 +45,8 @@ static double read_number(const char *prompt) {
         read_line(prompt, buffer, sizeof buffer);
         errno = 0;
         value = strtod(buffer, &end);
-        if (buffer[0] != '\0' && end != buffer && *end == '\0' && errno != ERANGE && isfinite(value) && value >= 0.0)
+        if (buffer[0] != '\0' && end != buffer && *end == '\0' && errno != ERANGE &&
+            isfinite(value) && value >= 0.0)
             return value;
         puts("Enter a valid non-negative number.");
     }
