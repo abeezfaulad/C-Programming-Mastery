@@ -1,5 +1,6 @@
 #include "record.h"
 #include "storage.h"
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -43,13 +44,13 @@ int main(void) {
             }
             input("Quantity: ", line, sizeof line);
             item.quantity = strtod(line, &end);
-            if (end == line || *end || item.quantity < 0) {
+            if (end == line || *end || !isfinite(item.quantity) || item.quantity < 0) {
                 puts("Invalid quantity.");
                 continue;
             }
             input("Unit value: ", line, sizeof line);
             item.unit_value = strtod(line, &end);
-            if (end == line || *end || item.unit_value < 0) {
+            if (end == line || *end || !isfinite(item.unit_value) || item.unit_value < 0) {
                 puts("Invalid value.");
                 continue;
             }
