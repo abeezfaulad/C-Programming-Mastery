@@ -28,7 +28,7 @@ jobs:
           cd repository
           git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git fetch origin "${BASE_REF}" "${HEAD_REF}"
-          git checkout -B "${HEAD_REF}" FETCH_HEAD
+          git checkout -B "${HEAD_REF}" "origin/${HEAD_REF}"
 
       - name: Install clang-format
         run: |
