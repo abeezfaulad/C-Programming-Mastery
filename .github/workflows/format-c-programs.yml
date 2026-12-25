@@ -40,8 +40,12 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin "${{ github.base_ref }}"
-          git diff --name-only -z "origin/${{ github.base_ref }}...HEAD" -- '*.c' |
-            xargs -0 -r clang-format -i
+          git diff --name-only --diff-filter=ACMRT -z "origin/${{ github.base_ref }}...HEAD" -- . |
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                *.c) clang-format -i "$file" ;;
+              esac
+            done
 
       - name: Commit formatting changes to the pull request branch
         working-directory: repository
@@ -53,7 +57,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet; then
-            git add -- '*.c'
+            git add -u
             git commit -m "style(c): format changed C sources"
             git push origin "HEAD:${HEAD_REF}"
           else
